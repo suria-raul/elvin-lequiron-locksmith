@@ -414,7 +414,8 @@ a {
   margin: 0 auto;
 }
 
-.service-article > p {
+.service-article > p,
+.service-article #paragraphs > p {
   margin: 0 0 20px;
   color: #4e5357;
   font-size: 17px;
@@ -588,7 +589,8 @@ a {
     padding: 42px 22px 75px;
   }
 
-  .service-article > p {
+  .service-article > p,
+  .service-article #paragraphs > p {
     font-size: 16px;
   }
 }
@@ -612,4 +614,8 @@ a {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+#how-this-service-can-help, #body-short-description {
+  text-align: center;
 }

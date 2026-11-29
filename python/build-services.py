@@ -154,8 +154,9 @@ def _render_page(template, service, output_dir):
     return document
 
 
-def build_services(json_path, template_path, output_dir):
+def build_services(json_path, template_path):
     """Build one HTML file per JSON item and return the generated paths."""
+    output_dir = DEFAULT_OUTPUT_DIR
     with json_path.open("r", encoding="utf-8") as json_file:
         services = json.load(json_file)
     if not isinstance(services, list):
@@ -203,19 +204,12 @@ def main():
         default=DEFAULT_TEMPLATE,
         help=f"HTML template (default: {DEFAULT_TEMPLATE})",
     )
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=DEFAULT_OUTPUT_DIR,
-        help=f"Output directory (default: {DEFAULT_OUTPUT_DIR})",
-    )
     args = parser.parse_args()
 
     try:
         generated_paths = build_services(
             args.json_file.resolve(),
             args.template.resolve(),
-            args.output_dir.resolve(),
         )
     except (OSError, json.JSONDecodeError, ValueError) as error:
         parser.error(str(error))
