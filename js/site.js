@@ -57,14 +57,48 @@
     });
   }
 
-  var callButton = document.querySelector(".call-button");
+  var callActions = document.querySelector("[data-call-actions]");
   var visibilityTarget = document.querySelector("#hero, #page-intro");
-  if (callButton && visibilityTarget && "IntersectionObserver" in window) {
+  var callToggle = callActions && callActions.querySelector(".call-toggle");
+  if (callActions && callToggle) {
+    callToggle.addEventListener("click", function () {
+      var isOpen = callToggle.getAttribute("aria-expanded") === "true";
+      callToggle.setAttribute("aria-expanded", String(!isOpen));
+      callActions.classList.toggle("is-open", !isOpen);
+      callToggle.setAttribute("aria-label", isOpen ? "Show phone numbers" : "Choose a phone number to call");
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!callActions.contains(event.target)) {
+        callActions.classList.remove("is-open");
+        callToggle.setAttribute("aria-expanded", "false");
+        callToggle.setAttribute("aria-label", "Show phone numbers");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        callActions.classList.remove("is-open");
+        callToggle.setAttribute("aria-expanded", "false");
+        callToggle.setAttribute("aria-label", "Show phone numbers");
+      }
+    });
+  }
+
+  if (callActions && visibilityTarget && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
-      callButton.classList.toggle("is-floating", !entries[0].isIntersecting);
-      callButton.setAttribute(
+      var isFloating = !entries[0].isIntersecting;
+      callActions.classList.toggle("is-floating", isFloating);
+      if (!isFloating) {
+        callActions.classList.remove("is-open");
+        if (callToggle) {
+          callToggle.setAttribute("aria-expanded", "false");
+          callToggle.setAttribute("aria-label", "Show phone numbers");
+        }
+      }
+      callToggle && callToggle.setAttribute(
         "aria-label",
-        entries[0].isIntersecting ? "Call now at 00000000" : "Call locksmith now at 00000000"
+        isFloating ? "Choose a phone number to call" : "Show phone numbers"
       );
     }, { threshold: 0.05 });
     observer.observe(visibilityTarget);

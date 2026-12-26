@@ -143,6 +143,7 @@ def _render_page(template, service, output_dir):
     prefix = "" if relative_root == "." else relative_root + "/"
     for original, replacement in (
         ('href="css/styles.css"', f'href="{prefix}css/styles.css"'),
+        ('src="assets/logo.jpg"', f'src="{prefix}assets/logo.jpg"'),
         ('src="js/service-data.js"', f'src="{prefix}js/service-data.js"'),
         ('src="js/site.js"', f'src="{prefix}js/site.js"'),
         ('href="index.html#gallery"', f'href="{prefix}index.html#gallery"'),
